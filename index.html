@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebDraw</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="startModal" class="modal">
+    <div class="modal-card">
+      <h1>WebDraw</h1>
+      <p>Задайте размер холста и цвет фона.</p>
+      <div class="grid2">
+        <label>Ширина, px
+          <input id="canvasWidthInput" type="number" min="100" max="3000" value="800" />
+        </label>
+        <label>Высота, px
+          <input id="canvasHeightInput" type="number" min="100" max="3000" value="600" />
+        </label>
+      </div>
+      <label>Цвет фона
+        <input id="backgroundColorInput" type="color" value="#ffffff" />
+      </label>
+      <button id="createCanvasBtn" class="primary full">Создать холст</button>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">WebDraw</div>
+    <button id="newProjectBtn">Новый холст</button>
+    <button id="undoBtn">↶ Undo</button>
+    <button id="redoBtn">↷ Redo</button>
+    <button id="saveJpgBtn">Сохранить JPG</button>
+    <button id="saveSdpBtn">Сохранить SDP</button>
+    <label class="file-btn">Загрузить SDP
+      <input id="loadSdpInput" type="file" accept=".sdp,application/json,text/plain" />
+    </label>
+  </header>
+
+  <main class="app">
+    <aside class="panel tools-panel">
+      <h2>Инструменты</h2>
+      <div class="tool-grid">
+        <button class="tool active" data-tool="brush">Кисть</button>
+        <button class="tool" data-tool="shape">Фигуры</button>
+        <button class="tool" data-tool="stamp">Штамп</button>
+        <button class="tool" data-tool="bucket">Заливка</button>
+      </div>
+
+      <h2>Цвета</h2>
+      <label>Brush Colour
+        <input id="brushColor" type="color" value="#111111" />
+      </label>
+      <label>Fill Colour
+        <input id="fillColor" type="color" value="#ffcc00" />
+      </label>
+      <div class="swatches" id="swatches"></div>
+
+      <h2>Размер кисти</h2>
+      <div class="radio-row">
+        <label><input type="radio" name="brushSize" value="4" checked /> 4 px</label>
+        <label><input type="radio" name="brushSize" value="10" /> 10 px</label>
+        <label><input type="radio" name="brushSize" value="20" /> 20 px</label>
+      </div>
+
+      <h2>Фигуры</h2>
+      <label>Тип фигуры
+        <select id="shapeType">
+          <option value="rect">Прямоугольник</option>
+          <option value="oval">Овал</option>
+          <option value="polygon">Выпуклый многоугольник</option>
+          <option value="star">Звезда</option>
+        </select>
+      </label>
+      <label>Количество сторон / вершин
+        <input id="polygonSides" type="number" min="3" value="5" />
+      </label>
+      <div class="grid2">
+        <label>R1
+          <input id="starR1" type="number" min="1" value="50" />
+        </label>
+        <label>R2
+          <input id="starR2" type="number" min="1" value="25" />
+        </label>
+      </div>
+      <label class="checkbox-line"><input id="shapeFilled" type="checkbox" checked /> Фигура с заливкой</label>
+
+      <h2>Штамп</h2>
+      <div id="stampPreview" class="stamp-preview">⭐</div>
+      <div class="stamp-grid" id="stampGrid"></div>
+      <label class="file-btn full">Пользовательский шаблон
+        <input id="customStampInput" type="file" accept="image/*" />
+      </label>
+    </aside>
+
+    <section class="workspace">
+      <div id="canvasInfo" class="canvas-info">800×600</div>
+      <div id="canvasOuter" class="canvas-outer">
+        <div id="canvasStage" class="canvas-stage">
+          <canvas id="previewCanvas" class="preview-canvas"></canvas>
+          <div id="selectionBox" class="selection-box hidden">
+            <span class="handle nw" data-handle="nw"></span>
+            <span class="handle ne" data-handle="ne"></span>
+            <span class="handle sw" data-handle="sw"></span>
+            <span class="handle se" data-handle="se"></span>
+          </div>
+          <div id="canvasResizeHandle" title="Изменить размер холста"></div>
+        </div>
+      </div>
+      <p class="hint">
+        SHIFT — ровные линии/правильные фигуры. CTRL + перетаскивание по холсту — перемещение активного слоя.
+      </p>
+    </section>
+
+    <aside class="panel layers-panel">
+      <h2>Слои</h2>
+      <button id="addDrawingLayerBtn" class="primary full">+ Drawing Layer</button>
+      <div class="layer-actions">
+        <button id="moveLayerUpBtn">Выше</button>
+        <button id="moveLayerDownBtn">Ниже</button>
+        <button id="deleteLayerBtn">Удалить</button>
+      </div>
+      <div id="layersList" class="layers-list"></div>
+      <div id="status" class="status">Готово</div>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
